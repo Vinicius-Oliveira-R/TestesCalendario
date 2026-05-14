@@ -25,4 +25,12 @@ public class CalendarioTeste{
         String resultado = Calendario.getCalendario("2024", "2");
         assertTrue(resultado.contains("February 2024"));
     }
+
+    @Test
+    @DisplayName("Deve lançar erro para mês maiores que 12")
+    void testMesInvalido() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            Calendario.getCalendario("13", "2024");
+        });
+    }
 }
