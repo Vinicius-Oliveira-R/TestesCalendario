@@ -11,4 +11,11 @@ public class CalendarioTeste{
         String resultado = calendario.exibirCalendario();
         assertNotNull(resultado);
     }
+
+    @Test
+    @DisplayName("Deve exibir o ano completo para um ano válido")
+    void testGetCalendarioAnoValido() {
+        String resultado = Calendario.getCalendario("2024");
+        assertTrue(resultado.contains("January") && resultado.contains("December"));
+    }
 }
