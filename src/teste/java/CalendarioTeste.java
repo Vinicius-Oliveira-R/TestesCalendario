@@ -5,10 +5,9 @@ import org.junit.jupiter.api.DisplayName;
 
 public class CalendarioTeste{
     @Test
-    @DisplayName("Deve exibir calendário do mês corrente quando sem parâmetros");
+    @DisplayName("Deve exibir calendário do mês corrente quando sem parâmetros")
     public void CalendarioSemParametros(){
-        Calendario calendario = new Calendario();
-        String resultado = calendario.exibirCalendario();
+        String resultado = Calendario.getCalendario();
         assertNotNull(resultado);
     }
 
@@ -20,9 +19,9 @@ public class CalendarioTeste{
     }
 
     @Test
-    @DisplayName("Deve exibir um mes específico para um mês e ano válidos");
+    @DisplayName("Deve exibir um mes específico para um mês e ano válidos")
     public void testGetCalendarioMesAnoValidos() {
-        String resultado = Calendario.getCalendario("2024", "2");
+        String resultado = Calendario.getCalendario("2", "2024");
         assertTrue(resultado.contains("February 2024"));
     }
 
